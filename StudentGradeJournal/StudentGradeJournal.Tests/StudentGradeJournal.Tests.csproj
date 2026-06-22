@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>StudentGradeJournal.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- Include source files from the main project for testing -->
+  <ItemGroup>
+    <Compile Include="../StudentGradeJournal/Models/Grade.cs" Link="SourceUnderTest/Models/Grade.cs" />
+    <Compile Include="../StudentGradeJournal/Helpers/ValidationHelper.cs" Link="SourceUnderTest/Helpers/ValidationHelper.cs" />
+    <Compile Include="../StudentGradeJournal/Services/JournalService.cs" Link="SourceUnderTest/Services/JournalService.cs" />
+  </ItemGroup>
+
+</Project>
